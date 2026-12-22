@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>مدار | نموذج أولي تفاعلي</title>
+<meta name="claude:search" content="نموذج أولي تفاعلي لمنصة مدار لحجز المواعيد للصالونات والسبا. ثلاث واجهات: حجز العميلة مع منع تعارض الأوقات وخيارات الدفع، ولوحة الصالون مع تذكير واتساب واشتراك المنصة، ولوحة مالك المنصة لإدارة الاشتراكات. الدفع والواتساب محاكاة بلا أموال حقيقية.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap">
+<style>
+:root{--bg:#F1F3F2;--surf:#fff;--ink:#1D2623;--mut:#5F6B67;--line:#DDE2E0;--pri:#1E8E5A;--prid:#166B44;--onpri:#fff;--soft:#E3F1EA;--logo:#E4E8E6;--warn:#8A5A0B;--warnbg:#FBF1DC;--err:#B83227;--wa:#DCF8C6;--waink:#1D2623;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121816;--surf:#1B2420;--ink:#E8EEEB;--mut:#9BA9A4;--line:#2B3833;--pri:#3DBB84;--prid:#6FD3A5;--onpri:#06241A;--soft:#1F3A2E;--logo:#26302C;--warn:#E8B85A;--warnbg:#3A2F14;--err:#F0877D;--wa:#1F4D3A;--waink:#E8EEEB}}
+:root[data-theme="dark"]{--bg:#121816;--surf:#1B2420;--ink:#E8EEEB;--mut:#9BA9A4;--line:#2B3833;--pri:#3DBB84;--prid:#6FD3A5;--onpri:#06241A;--soft:#1F3A2E;--logo:#26302C;--warn:#E8B85A;--warnbg:#3A2F14;--err:#F0877D;--wa:#1F4D3A;--waink:#E8EEEB}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Tajawal',Tahoma,Arial,sans-serif;line-height:1.6}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--surf);z-index:30}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--surf);border-bottom:1px solid var(--line)}
+.top{max-width:1100px;margin:0 auto;padding:10px 16px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:10px}.brand b{font-size:21px;color:var(--prid);line-height:1.1}.brand small{display:block;color:var(--mut);font-size:12px}
+.tabs{display:flex;gap:6px;overflow-x:auto;max-width:100%}
+.tab{border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:8px 14px;border-radius:999px;font:inherit;font-size:14px;font-weight:700;cursor:pointer;white-space:nowrap}
+.tab.on{background:var(--pri);border-color:var(--pri);color:var(--onpri)}
+.flow{background:var(--soft);font-size:13px}.flow div{max-width:1100px;margin:0 auto;padding:6px 16px;display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center}
+.pill{background:var(--surf);border:1px solid var(--line);border-radius:999px;padding:2px 12px}
+main{max-width:1100px;margin:0 auto;padding:18px 16px 8px}
+.card{background:var(--surf);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px}
+.g{display:grid;gap:14px}.g2{grid-template-columns:1.4fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
+@media(max-width:820px){.g2,.g3,.g4{grid-template-columns:1fr}}
+h2{font-size:19px;margin:0 0 10px;color:var(--prid)}h3{font-size:16px;margin:0 0 10px}
+.mut{color:var(--mut);font-size:13px;margin:2px 0}
+.step{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--pri);color:var(--onpri);font-size:13px;margin-inline-end:8px}
+.chip{border:1.5px solid var(--line);background:var(--surf);color:var(--ink);border-radius:10px;padding:10px 12px;font:inherit;cursor:pointer;text-align:start}
+.chip.on{border-color:var(--pri);background:var(--soft)}
+.chip:disabled{opacity:.5;cursor:not-allowed;background:var(--bg);text-decoration:line-through}
+.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px}.slots .chip{text-align:center;padding:9px 4px;font-size:14px}.slots .chip.on{background:var(--pri);color:var(--onpri)}
+.list{display:flex;flex-direction:column;gap:8px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.btn{background:var(--pri);color:var(--onpri);border:0;border-radius:10px;padding:12px 18px;font:inherit;font-weight:700;cursor:pointer;width:100%}
+.btn:hover{background:var(--prid)}.btn:disabled{opacity:.55;cursor:default}
+.btn.sec{background:var(--surf);color:var(--prid);border:1.5px solid var(--pri);width:auto;padding:8px 14px;font-size:13px}.btn.sec:hover{background:var(--soft)}
+.btn.sm{width:auto;padding:8px 14px;font-size:13px}
+input,select{width:100%;padding:10px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit;margin:4px 0 10px}
+input:focus,select:focus,.chip:focus-visible,.btn:focus-visible,.tab:focus-visible{outline:2px solid var(--pri);outline-offset:2px}
+label{font-size:13px;font-weight:700}
+.kpi b{display:block;font-size:26px;color:var(--prid);line-height:1.2}.kpi span{color:var(--mut);font-size:13px}
+.tag{font-size:12px;font-weight:700;padding:2px 10px;border-radius:999px;background:var(--soft);color:var(--prid);white-space:nowrap}
+.tag.w{background:var(--warnbg);color:var(--warn)}.tag.e{background:var(--bg);color:var(--err);border:1px solid var(--err)}
+.err{color:var(--err);font-size:13px;margin:0 0 8px}
+.tot{background:var(--bg);border-radius:10px;padding:10px 12px;margin:12px 0}.tot b{font-size:22px;color:var(--prid)}
+.link{background:var(--soft);border-radius:12px;padding:12px 16px;margin-bottom:14px}.link code{direction:ltr;unicode-bidi:embed;font-weight:700;color:var(--prid)}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:10px 8px;text-align:start;border-bottom:1px solid var(--line);white-space:nowrap}th{color:var(--mut);font-size:12px}
+.scroll{overflow-x:auto}
+.ov{position:fixed;inset:0;background:rgba(10,20,16,.55);z-index:40;display:grid;place-items:center;padding:16px}
+.mod{background:var(--surf);border-radius:16px;padding:20px;max-width:440px;width:100%;max-height:90vh;overflow:auto}
+.wa{background:var(--wa);color:var(--waink);border-radius:12px;padding:12px;white-space:pre-line;font-size:14px;margin:8px 0}
+#toast{position:fixed;bottom:calc(20px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:10px;font-weight:700;font-size:14px;z-index:50;opacity:0;pointer-events:none;transition:opacity .2s}
+#toast.show{opacity:1}
+footer{max-width:1100px;margin:0 auto;padding:6px 16px 24px;color:var(--mut);font-size:12px;text-align:center}
+footer button{background:none;border:0;color:var(--prid);text-decoration:underline;cursor:pointer;font:inherit}
+</style>
+</head>
+<body>
+<header>
+<div class="top">
+<div class="brand">
+<svg viewBox="0 0 40 40" width="42" height="42" role="img" aria-label="شعار مدار"><rect width="40" height="40" rx="11" fill="var(--logo)"/><circle cx="20" cy="20" r="9.5" fill="none" stroke="var(--pri)" stroke-width="3"/><circle cx="29.5" cy="13.5" r="3.6" fill="var(--pri)"/></svg>
+<div><b>مدار</b><small>حجوزات خفيفة للصالونات</small></div>
+</div>
+<nav class="tabs" role="tablist"><button class="tab" role="tab" data-a="tab" data-v="client">١. واجهة العميلة</button><button class="tab" role="tab" data-a="tab" data-v="owner">٢. لوحة الصالون</button><button class="tab" role="tab" data-a="tab" data-v="admin">٣. مالك المنصة</button></nav>
+</div>
+<div class="flow"><div><span>مسار الأموال:</span><span class="pill"><b>بوابة ١:</b> العميلة ← الصالون مباشرة، بلا عمولة</span><span class="pill"><b>بوابة ٢:</b> الصالون ← مدار، اشتراك شهري</span></div></div>
+</header>
+<main id="app"></main>
+<div id="modal"></div>
+<div id="toast" role="status"></div>
+<footer>نموذج أولي تفاعلي: الدفع والواتساب محاكاة، فلا تُسحب أموال ولا تُرسل رسائل ولا تُدخل بيانات بطاقة. البيانات أمثلة. <button data-a="reset">إعادة ضبط البيانات</button></footer>
+<script>
+const $=s=>document.querySelector(s);
+const KEY='madar1',LINK='madar.sa/lamsat-anaqa';
+const p2=n=>String(n).padStart(2,'0');
+const iso=d=>d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate());
+const addDays=n=>{const d=new Date();d.setDate(d.getDate()+n);return iso(d)};
+const today=addDays(0);
+const R=n=>n+' ر.س';
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fd=s=>new Date(s+'T00:00').toLocaleDateString('ar-SA-u-ca-gregory',{weekday:'long',day:'numeric',month:'long'});
+const lab=h=>(h%12||12)+':00 '+(h<12?'ص':'م');
+const HOURS=Array.from({length:11},(_,i)=>10+i);
+const SV=[{id:'s1',n:'مكياج سهرة',d:'60 دقيقة',p:250},{id:'s2',n:'مكياج ناعم',d:'45 دقيقة',p:180},{id:'s3',n:'تسريحة شعر',d:'60 دقيقة',p:150}];
+const PLANS={trial:{n:'تجريبية (٧ أيام)',p:0,d:7},monthly:{n:'شهرية',p:69,d:30},yearly:{n:'سنوية (وفّري شهرين)',p:690,d:365}};
+const PM={mada:'مدى',apple:'Apple Pay',card:'بطاقة ائتمان'};
+const ST={active:['نشط',''],trial:['تجريبي','w'],expired:['منتهي','e']};
+const seed=()=>({
+ salons:[{id:'SLN-1',name:'صالون لمسة أناقة',phone:'0505551122',plan:'trial',renew:addDays(7),st:'trial'},{id:'SLN-2',name:'صالون ليالي الجمال',phone:'0551239988',plan:'monthly',renew:addDays(20),st:'active'},{id:'SLN-3',name:'استوديو نور للمكياج',phone:'0548887766',plan:'yearly',renew:addDays(200),st:'active'}],
+ pays:[{id:'INV-301',salon:'استوديو نور للمكياج',plan:'سنوية',amt:690,date:addDays(-165)},{id:'INV-302',salon:'صالون ليالي الجمال',plan:'شهرية',amt:69,date:addDays(-10)}],
+ bk:[{id:'BK-1001',sv:'مكياج سهرة',price:250,date:today,time:11,name:'نورة القحطاني',phone:'0501234567',paid:250,ptype:'دفع كامل',pm:'Apple Pay'},{id:'BK-1002',sv:'تسريحة شعر',price:150,date:today,time:14,name:'منى الشمري',phone:'0559876543',paid:0,ptype:'عند الوصول',pm:'في الصالون'}],
+ inv:null
+});
+let S=seed();
+try{const r=localStorage.getItem(KEY);if(r)S=JSON.parse(r)}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+let ui={tab:'client',sv:'s1',date:today,time:null,opt:'arrival',pm:'mada',name:'',phone:'',plan:'monthly',spm:'mada',err:'',modal:null};
+const cur=()=>S.salons[0];
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('show'),2600)}
+
+function vClient(){
+ const sv=SV.find(x=>x.id===ui.sv),taken=S.bk.filter(b=>b.date===ui.date).map(b=>b.time),now=new Date().getHours();
+ const dep=Math.round(sv.p*.3),pay=ui.opt==='arrival'?0:ui.opt==='deposit'?dep:sv.p;
+ const opts=[['arrival','الدفع عند الوصول',0],['deposit','عربون إلكتروني (٣٠٪)',dep],['full','دفع كامل إلكتروني',sv.p]];
+ return `<section class="card row"><div><h2>${esc(cur().name)}</h2><p class="mut">الرياض، حي العليا · ١٠:٠٠ ص – ٩:٠٠ م</p></div><div class="link" style="margin:0"><span class="mut">رابط الحجز المباشر (مثال)</span><br><code>${LINK}</code></div></section>
+ <div class="g g2"><div>
+ <section class="card"><h3><span class="step">1</span>اختاري الخدمة</h3><div class="list">${SV.map(x=>`<button class="chip row ${x.id===ui.sv?'on':''}" data-a="sv" data-v="${x.id}"><span><b>${x.n}</b><br><span class="mut">${x.d}</span></span><b>${R(x.p)}</b></button>`).join('')}</div></section>
+ <section class="card"><h3><span class="step">2</span>التاريخ والوقت</h3><label for="d">التاريخ</label><input type="date" id="d" min="${today}" value="${ui.date}">
+ <p class="mut">الأوقات المحجوزة تُغلق تلقائياً، فلا يحدث تعارض.</p>
+ <div class="slots">${HOURS.map(h=>{const off=taken.includes(h)||(ui.date===today&&h<=now);return `<button class="chip ${ui.time===h?'on':''}" data-a="time" data-v="${h}" ${off?'disabled':''}>${lab(h)}</button>`}).join('')}</div></section>
+ <section class="card"><h3><span class="step">3</span>بياناتك (للتأكيد عبر واتساب)</h3><label for="n">الاسم</label><input id="n" data-f="name" placeholder="مثال: سارة العتيبي" value="${esc(ui.name)}"><label for="p">رقم الجوال</label><input id="p" data-f="phone" inputmode="tel" dir="ltr" placeholder="05XXXXXXXX" value="${esc(ui.phone)}"></section>
+ </div><aside><section class="card"><h3>ملخص الحجز</h3>
+ <div class="row"><span class="mut">الخدمة</span><b>${sv.n}</b></div><div class="row"><span class="mut">الموعد</span><b>${ui.time==null?'اختاري الوقت':fd(ui.date)+' · '+lab(ui.time)}</b></div><div class="row"><span class="mut">السعر</span><b>${R(sv.p)}</b></div>
+ <h3 style="margin-top:14px">الدفع</h3><div class="list">${opts.map(o=>`<button class="chip row ${ui.opt===o[0]?'on':''}" data-a="opt" data-v="${o[0]}"><span>${o[1]}</span><b>${R(o[2])}</b></button>`).join('')}</div>
+ ${ui.opt!=='arrival'?`<h3 style="margin-top:14px">وسيلة الدفع (محاكاة)</h3><div class="row" style="gap:6px">${Object.keys(PM).map(k=>`<button class="chip ${ui.pm===k?'on':''}" style="flex:1;text-align:center" data-a="pm" data-v="${k}">${PM[k]}</button>`).join('')}</div>`:''}
+ <div class="tot row"><span>المستحق الآن</span><b>${R(pay)}</b></div>
+ ${ui.err?`<p class="err">${esc(ui.err)}</p>`:''}
+ <button class="btn" data-a="book">${ui.opt==='arrival'?'تأكيد الحجز':'تأكيد والدفع'}</button>
+ <p class="mut" style="text-align:center;margin-top:8px">المبلغ المدفوع يذهب مباشرة إلى حساب الصالون.</p></section></aside></div>`;
+}
+
+function vOwner(){
+ const c=cur(),rev=S.bk.reduce((s,b)=>s+b.paid,0),pl=PLANS[ui.plan];
+ const bks=S.bk.slice().sort((a,b)=>(a.date+p2(a.time)).localeCompare(b.date+p2(b.time)));
+ const sb=ST[c.st];
+ return `<div class="g g3">
+ <div class="card kpi"><b>${S.bk.length}</b><span>مواعيد محجوزة، بلا أي تعارض</span></div>
+ <div class="card kpi"><b>${R(rev)}</b><span>مدفوعات واردة مباشرة (بوابة ١)</span></div>
+ <div class="card kpi"><b><span class="tag ${sb[1]}">${sb[0]}</span></b><span>اشتراك الصالون · يتجدد في ${c.renew}</span></div></div>
+ <div class="link row"><div><b>رابط حجز ${esc(c.name)}</b><p class="mut">شاركيه في إنستغرام أو واتساب ليحجز الزبائن بأنفسهم</p></div><div class="row"><code>${LINK}</code><button class="btn sec" data-a="copy">نسخ</button></div></div>
+ <div class="g g2"><section class="card"><h2>المواعيد المحجوزة</h2><p class="mut">التذكير ينطلق من واتساب الصالون نفسه بنقرة واحدة.</p><div class="list" style="margin-top:10px">${bks.map(b=>`<div class="card row" style="margin:0;padding:12px"><div><b>${esc(b.name)}</b> <span class="tag ${b.paid?'':'w'}">${b.paid?'مدفوع '+R(b.paid):'عند الوصول'}</span><p class="mut">${esc(b.sv)} · ${fd(b.date)} · ${lab(b.time)} · ${esc(b.pm)}</p></div><button class="btn sec" data-a="wa" data-v="${b.id}">تذكير واتساب</button></div>`).join('')||'<p class="mut">لا توجد حجوزات بعد.</p>'}</div></section>
+ <section class="card"><span class="tag">بوابة ٢</span><h2 style="margin-top:8px">اشتراك صالونك في مدار</h2>
+ <div class="list">${Object.keys(PLANS).map(k=>`<button class="chip row ${ui.plan===k?'on':''}" data-a="plan" data-v="${k}"><span>${PLANS[k].n}</span><b>${PLANS[k].p?R(PLANS[k].p):'مجاناً'}</b></button>`).join('')}</div>
+ <button class="btn" style="margin-top:12px" data-a="subopen" ${pl.p?'':'disabled'}>${pl.p?'دفع الاشتراك ('+R(pl.p)+')':'الفترة التجريبية مجانية'}</button>
+ ${S.inv?`<div class="link" style="margin:12px 0 0"><b>تم تفعيل الاشتراك</b><div class="row"><span class="mut">رقم الفاتورة</span><b>${S.inv.id}</b></div><div class="row"><span class="mut">الباقة والمبلغ</span><b>${S.inv.plan} · ${R(S.inv.amt)}</b></div><div class="row"><span class="mut">التجديد القادم</span><b>${S.inv.renew}</b></div></div>`:''}
+ </section></div>`;
+}
+
+function vAdmin(){
+ const act=S.salons.filter(s=>s.st==='active'),mrr=Math.round(act.reduce((t,s)=>t+(s.plan==='monthly'?69:s.plan==='yearly'?57.5:0),0));
+ return `<div class="row" style="margin-bottom:12px"><div><h2 style="margin:0">لوحة مالك المنصة</h2><p class="mut">الاشتراكات والإيراد الشهري المتكرر، وتتزامن مع لوحة الصالون.</p></div><button class="btn sm" data-a="admadd">إضافة صالون</button></div>
+ <div class="g g4"><div class="card kpi"><b>${R(mrr)}</b><span>إيراد شهري متكرر</span></div><div class="card kpi"><b>${act.length}</b><span>صالونات نشطة</span></div><div class="card kpi"><b>${S.salons.length-act.length}</b><span>تجريبية أو منتهية</span></div><div class="card kpi"><b>${R(69)}</b><span>الاشتراك الشهري</span></div></div>
+ <section class="card"><h3>اشتراكات الصالونات</h3><div class="scroll"><table><thead><tr><th>الصالون</th><th>الجوال</th><th>الباقة</th><th>التجديد</th><th>الحالة</th><th></th></tr></thead><tbody>${S.salons.map(s=>`<tr><td><b>${esc(s.name)}</b></td><td dir="ltr" style="text-align:end">${esc(s.phone)}</td><td>${PLANS[s.plan].n}</td><td>${s.renew}</td><td><span class="tag ${ST[s.st][1]}">${ST[s.st][0]}</span></td><td><button class="btn sec" data-a="tog" data-v="${s.id}">${s.st==='active'?'إيقاف':'تفعيل'}</button> <button class="btn sec" data-a="ren" data-v="${s.id}">تجديد</button></td></tr>`).join('')}</tbody></table></div></section>
+ <section class="card"><h3>آخر المدفوعات الواردة</h3><div class="list">${S.pays.map(p=>`<div class="row"><span><b>${esc(p.salon)}</b> <span class="mut">${p.id} · ${p.plan} · ${p.date}</span></span><span class="tag">+${R(p.amt)}</span></div>`).join('')}</div></section>`;
+}
+
+function waRemind(b){return `مرحباً ${b.name}،\nنذكّرك بموعدك القادم في ${cur().name}:\n• الخدمة: ${b.sv}\n• التاريخ: ${fd(b.date)}\n• الوقت: ${lab(b.time)}\nنسعد بخدمتك! للتعديل يرجى الرد على هذه الرسالة.`}
+function waConfirm(b){const rest=b.price-b.paid;return `مرحباً ${b.name}، تم تأكيد حجزك في ${cur().name}.\nالخدمة: ${b.sv}\nالموعد: ${fd(b.date)} الساعة ${lab(b.time)}\nالدفع: ${b.paid?'تم دفع '+R(b.paid)+(rest?'، والمتبقي '+R(rest)+' عند الوصول':''):'عند الوصول ('+R(b.price)+')'}\nرقم الحجز: ${b.id}`}
+
+function vModal(){
+ const m=ui.modal;if(!m)return '';let c='';
+ if(m.t==='done')c=`<h2>تم تأكيد حجزك</h2><p class="mut">${esc(m.b.sv)} · ${fd(m.b.date)} · ${lab(m.b.time)}</p><p class="mut" style="margin-top:12px">رسالة واتساب تصلك تلقائياً (محاكاة):</p><div class="wa">${esc(waConfirm(m.b))}</div><button class="btn" data-a="goowner">عرض الحجز في لوحة الصالون</button><button class="btn sec" style="margin-top:8px;width:100%" data-a="close">إغلاق</button>`;
+ if(m.t==='wa'){let ph=m.b.phone.replace(/\D/g,'');if(ph[0]==='0')ph='966'+ph.slice(1);const t=waRemind(m.b);c=`<h2>معاينة التذكير</h2><p class="mut">إلى ${esc(m.b.name)} من واتساب الصالون</p><div class="wa">${esc(t)}</div><a class="btn" style="display:block;text-align:center;text-decoration:none" target="_blank" rel="noopener" href="https://wa.me/${ph}?text=${encodeURIComponent(t)}">فتح واتساب للإرسال</a><button class="btn sec" style="margin-top:8px;width:100%" data-a="close">إلغاء</button>`}
+ if(m.t==='sub'){const pl=PLANS[ui.plan];c=`<span class="tag">بوابة ٢</span><h2 style="margin-top:8px">دفع اشتراك مدار</h2><div class="row"><span class="mut">${esc(cur().name)} ← مدار</span><b>${R(pl.p)}</b></div><p class="mut">الباقة: ${pl.n}</p><h3 style="margin-top:12px">وسيلة الدفع (محاكاة)</h3><div class="row" style="gap:6px">${Object.keys(PM).map(k=>`<button class="chip ${ui.spm===k?'on':''}" style="flex:1;text-align:center" data-a="spm" data-v="${k}">${PM[k]}</button>`).join('')}</div><button class="btn" style="margin-top:14px" data-a="subpay">إتمام الدفع</button><button class="btn sec" style="margin-top:8px;width:100%" data-a="close">إلغاء</button>`}
+ if(m.t==='add')c=`<h2>إضافة صالون</h2><label for="an">اسم الصالون</label><input id="an" placeholder="مثال: صالون روز"><label for="ap">جوال المالكة</label><input id="ap" dir="ltr" inputmode="tel" placeholder="05XXXXXXXX"><label for="al">الباقة</label><select id="al">${Object.keys(PLANS).map(k=>`<option value="${k}">${PLANS[k].n}</option>`).join('')}</select><button class="btn" data-a="addsave">حفظ</button><button class="btn sec" style="margin-top:8px;width:100%" data-a="close">إلغاء</button>`;
+ return `<div class="ov" role="dialog" aria-modal="true"><div class="mod">${c}</div></div>`;
+}
+
+function render(){
+ $('#app').innerHTML=ui.tab==='client'?vClient():ui.tab==='owner'?vOwner():vAdmin();
+ $('#modal').innerHTML=vModal();
+ document.querySelectorAll('.tab').forEach(t=>{const on=t.dataset.v===ui.tab;t.classList.toggle('on',on);t.setAttribute('aria-selected',on)});
+}
+const fail=m=>{ui.err=m;render()};
+const A={
+ tab:v=>{ui.tab=v;ui.err='';ui.modal=null;scrollTo(0,0);render()},
+ sv:v=>{ui.sv=v;render()},
+ time:v=>{ui.time=+v;ui.err='';render()},
+ opt:v=>{ui.opt=v;render()},
+ pm:v=>{ui.pm=v;render()},
+ plan:v=>{ui.plan=v;render()},
+ spm:v=>{ui.spm=v;render()},
+ close:()=>{ui.modal=null;render()},
+ goowner:()=>{ui.modal=null;A.tab('owner')},
+ copy:()=>{try{navigator.clipboard.writeText(LINK).then(()=>toast('تم نسخ رابط الحجز'),()=>toast('انسخي الرابط يدوياً'))}catch(e){toast('انسخي الرابط يدوياً')}},
+ wa:v=>{ui.modal={t:'wa',b:S.bk.find(b=>b.id===v)};render()},
+ subopen:()=>{ui.modal={t:'sub'};render()},
+ admadd:()=>{ui.modal={t:'add'};render()},
+ book:()=>{
+  const sv=SV.find(x=>x.id===ui.sv),ph=ui.phone.replace(/\s/g,'');
+  if(ui.time==null)return fail('اختاري وقتاً متاحاً أولاً.');
+  if(!ui.name.trim())return fail('اكتبي اسمك.');
+  if(!/^05\d{8}$/.test(ph))return fail('أدخلي رقم جوال سعودي صحيح (05XXXXXXXX).');
+  const paid=ui.opt==='arrival'?0:ui.opt==='deposit'?Math.round(sv.p*.3):sv.p;
+  const b={id:'BK-'+Math.floor(1000+Math.random()*9000),sv:sv.n,price:sv.p,date:ui.date,time:ui.time,name:ui.name.trim(),phone:ph,paid,ptype:ui.opt,pm:paid?PM[ui.pm]:'في الصالون'};
+  S.bk.unshift(b);save();ui.modal={t:'done',b};ui.time=null;ui.name='';ui.phone='';ui.err='';render();
+ },
+ subpay:()=>{
+  const pl=PLANS[ui.plan],c=cur(),renew=addDays(pl.d),id='INV-'+Math.floor(400+Math.random()*500);
+  c.plan=ui.plan;c.st='active';c.renew=renew;
+  S.pays.unshift({id,salon:c.name,plan:pl.n,amt:pl.p,date:today});
+  S.inv={id,plan:pl.n,amt:pl.p,renew};save();ui.modal=null;render();toast('تم تفعيل الاشتراك وتحديث لوحة المالك');
+ },
+ tog:v=>{const s=S.salons.find(x=>x.id===v);s.st=s.st==='active'?'expired':'active';save();render();toast('تم تحديث حالة '+s.name)},
+ ren:v=>{const s=S.salons.find(x=>x.id===v);s.st='active';s.renew=addDays(PLANS[s.plan].d);save();render();toast('تم تجديد '+s.name)},
+ addsave:()=>{
+  const n=$('#an').value.trim(),p=$('#ap').value.trim(),pl=$('#al').value;
+  if(!n||!p){toast('اكتبي اسم الصالون ورقم الجوال');return}
+  S.salons.push({id:'SLN-'+Math.floor(100+Math.random()*900),name:n,phone:p,plan:pl,renew:addDays(PLANS[pl].d),st:pl==='trial'?'trial':'active'});
+  save();ui.modal=null;render();toast('تمت إضافة الصالون');
+ },
+ reset:()=>{S=seed();save();ui={tab:'client',sv:'s1',date:today,time:null,opt:'arrival',pm:'mada',name:'',phone:'',plan:'monthly',spm:'mada',err:'',modal:null};render();toast('أُعيدت البيانات التجريبية')}
+};
+document.addEventListener('click',e=>{
+ if(e.target.classList.contains('ov')){A.close();return}
+ const el=e.target.closest('[data-a]');
+ if(!el||el.disabled)return;
+ const f=A[el.dataset.a];if(f)f(el.dataset.v);
+});
+document.addEventListener('input',e=>{const f=e.target.dataset&&e.target.dataset.f;if(f)ui[f]=e.target.value});
+document.addEventListener('change',e=>{if(e.target.id==='d'){ui.date=e.target.value||today;ui.time=null;render()}});
+render();
+</script>
+</body>
+</html>
